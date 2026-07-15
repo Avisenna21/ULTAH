@@ -1,0 +1,304 @@
+---
+// Birthday Website — Ulang Tahun Perjalanan Hidup
+// Astro static page (SSG)
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 Selamat Ulang Tahun Sayang  — Perjalanan Hidup Yang Indah</title>
+  <meta name="description" content="Rayakan ulang tahun spesial dengan menelusuri perjalanan hidup yang penuh kenangan dari lahir hingga dewasa." />
+  <meta property="og:title" content="🎂 Selamat Ulang Tahun Sayang!" />
+  <meta property="og:description" content="Perjalanan Hidup — Dari Kecil Hingga Dewasa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== PARTICLES ===== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== CONFETTI ===== -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loading-screen">
+    <div class="loading-candle">🕯️</div>
+    <div class="loading-text" id="loading-text">Memuat Kenangan...</div>
+    <div class="loading-bar-wrap" id="loading-bar-wrap">
+      <div class="loading-bar"></div>
+    </div>
+    <button id="btn-open-invitation" style="display: none; margin-top: 20px; padding: 10px 24px; font-size: 1.1rem; border-radius: 25px; border: none; background: linear-gradient(135deg, #ff4b8b, #ffb703); color: #1a1a3a; cursor: pointer; font-weight: 700; font-family: 'Poppins', sans-serif; box-shadow: 0 4px 15px rgba(240, 165, 0, 0.4); transition: transform 0.3s ease;">Buka Kenangan</button>
+  </div>
+
+  <!-- ===== BACKGROUND MUSIC ===== -->
+  <audio id="bg-music" src="/Jamrud.mp3" loop></audio>
+
+  <!-- ===== SOUND TOGGLE ===== -->
+  <button class="sound-toggle" id="sound-toggle" title="Matikan/Nyalakan Suara">🔊</button>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-image-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Hari Spesial Untukmu ✨</div>
+      <h1 class="hero-title">Selamat Ulang Tahun<br />Sayang</h1>
+      <p class="hero-subtitle">— Perjalanan Hidup yang Luar Biasa —</p>
+      <p class="hero-desc">
+        Setiap momen hidupmu adalah halaman yang paling indah dalam buku kehidupan. 
+        Mari kita telusuri bersama perjalanan luar biasa dari awal hingga kini.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-start-journey" id="btn-start-journey">
+          <span>Mulai Perjalanan</span>
+          <span class="btn-icon">🗺️</span>
+        </button>
+        <div class="tutorial-hint" id="tutorial-hint">Klik di sini 👆</div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE SECTION ===== -->
+  <section id="timeline-section">
+    <div class="section-header">
+      <span class="section-eyebrow">Napak Tilas Kenangan</span>
+      <h2 class="section-title">Perjalanan Hidup<br />yang Penuh Makna</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="timeline-track">
+      <div class="timeline-line"></div>
+
+     
+      <!-- ITEM 1: Bayi -->
+      <div class="timeline-item" data-index="1">
+        <div class="timeline-card">
+          <div class="card-image-wrap">
+            <img src="/child.jpg" alt="Masa Kecil" loading="lazy" />
+            <div class="card-image-overlay"></div>
+            <button class="card-play-btn" title="Buka Kenangan">▶</button>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="card-tag tag-gold">Penuh Tawa</span>
+              <span class="card-tag tag-blue">Masa Balita</span>
+            </div>
+            <h3 class="card-title">Dunia Penuh Keajaiban</h3>
+            <p class="card-desc">Di masa ini, dunia adalah tempat yang ajaib dan setiap sudut menyimpan petualangan...</p>
+          </div>
+        </div>
+        <div class="timeline-node">
+          <div class="node-circle" title="Klik untuk membuka kenangan">🎠</div>
+          <div class="node-year">2005</div>
+        </div>
+      </div>
+
+      <!-- ITEM 2: SD -->
+      <div class="timeline-item" data-index="2">
+        <div class="timeline-card">
+          <div class="card-image-wrap">
+            <img src="/SD.jpg" alt="Sekolah Dasar" loading="lazy" />
+            <div class="card-image-overlay"></div>
+            <button class="card-play-btn" title="Buka Kenangan">▶</button>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="card-tag tag-gold">Anak-Anak</span>
+              <span class="card-tag tag-blue">Eksplorasi</span>
+            </div>
+            <h3 class="card-title">Petualangan Belajar Dimulai</h3>
+            <p class="card-desc">Tas sekolah pertama, buku tulis baru, dan rasa penasaran yang tak terbatas...</p>
+          </div>
+        </div>
+        <div class="timeline-node">
+          <div class="node-circle" title="Klik untuk membuka kenangan">📚</div>
+          <div class="node-year">2010</div>
+        </div>
+      </div>
+
+      <!-- ITEM 3: SMP -->
+      <div class="timeline-item" data-index="3">
+        <div class="timeline-card">
+          <div class="card-image-wrap">
+            <img src="/Remaja.jpg" alt="Remaja" loading="lazy" />
+            <div class="card-image-overlay"></div>
+            <button class="card-play-btn" title="Buka Kenangan">▶</button>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="card-tag tag-purple">Remaja</span>
+              <span class="card-tag tag-gold">Penuh Cinta</span>
+            </div>
+            <h3 class="card-title">Menemukan Jati Diri</h3>
+            <p class="card-desc">Masa-masa penuh pencarian — siapa aku? Apa yang aku suka?...</p>
+          </div>
+        </div>
+        <div class="timeline-node">
+          <div class="node-circle" title="Klik untuk membuka kenangan">🎒</div>
+          <div class="node-year">2017</div>
+        </div>
+      </div>
+
+  
+      <!-- ITEM 4: Dewasa -->
+      <div class="timeline-item" data-index="5">
+        <div class="timeline-card">
+          <div class="card-image-wrap">
+            <img src="/Dewasa.jpg" alt="Dewasa" loading="lazy" />
+            <div class="card-image-overlay"></div>
+            <button class="card-play-btn" title="Buka Kenangan">▶</button>
+          </div>
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="card-tag tag-gold">Dewasa</span>
+              <span class="card-tag tag-blue">Sekarang</span>
+            </div>
+            <h3 class="card-title">Memeluk Masa Depan</h3>
+            <p class="card-desc">Dan kini kamu berdiri dengan gagah, penuh dengan kenangan indah di punggungmu...</p>
+          </div>
+        </div>
+        <div class="timeline-node">
+          <div class="node-circle" title="Klik untuk membuka kenangan">🌟</div>
+          <div class="node-year">2026</div>
+        </div>
+      </div>
+
+    </div><!-- /timeline-track -->
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <span class="footer-heart">❤️</span>
+    <div class="footer-wish">Semoga hari ini menjadi hari paling bahagia</div>
+    <div class="footer-note">Dibuat dengan penuh kasih sayang &amp; cinta yang tulus 🎂</div>
+  </footer>
+
+  <!-- ===== JOURNEY NAVIGATION (Fixed) ===== -->
+  <div class="journey-progress" id="journey-progress">
+    <div class="progress-label">Perjalanan</div>
+    <div class="progress-steps">
+      <div class="progress-dot active" data-step="0" title="Masa Bayi"></div>
+      <div class="progress-dot" data-step="1" title="Masa Kecil"></div>
+      <div class="progress-dot" data-step="2" title="Sekolah Dasar"></div>
+      <div class="progress-dot" data-step="3" title="SMP"></div>
+      <div class="progress-dot" data-step="4" title="SMA"></div>
+      <div class="progress-dot" data-step="5" title="Dewasa"></div>
+    </div>
+  </div>
+
+  <div class="journey-nav" id="journey-nav">
+    <button class="journey-btn" id="btn-journey-prev">← Sebelumnya</button>
+    <button class="journey-btn active" id="btn-journey-next">Selanjutnya →</button>
+  </div>
+
+  <!-- ===== LIGHTBOX MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-image-wrap">
+        <img class="modal-img" src="" alt="" />
+        <button class="modal-close" id="modal-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-eyebrow"></div>
+        <h2 class="modal-title"></h2>
+        <p class="modal-text"></p>
+        <div class="modal-memories"></div>
+        <div class="modal-nav-btns">
+          <button class="btn-modal-nav btn-prev" id="btn-modal-prev">← Kembali</button>
+          <button class="btn-modal-nav btn-next" id="btn-modal-next">Selanjutnya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOVE CARD OVERLAY ===== -->
+  <div class="love-overlay" id="love-overlay" role="dialog" aria-modal="true" aria-label="Ucapan Cinta Ulang Tahun">
+    <div class="love-card" id="love-card">
+      <div class="petal-rain" id="petal-rain"></div>
+      <div class="floating-hearts-bg" id="floating-hearts-bg"></div>
+      <button class="love-close" id="love-close" aria-label="Tutup">✕</button>
+      <div class="love-top-deco">
+        <div class="deco-line"></div>
+        <div class="deco-heart-icon">💌</div>
+        <div class="deco-line"></div>
+      </div>
+      <div class="love-content">
+        <div class="love-header">
+          <div class="love-badge-wrap">
+            <span class="love-badge">Untuk Orang yang Paling Aku Sayang</span>
+          </div>
+          <h2 class="love-title">Selamat Ulang Tahun,<br /><span class="love-title-accent">Cintaku, Sayangku</span></h2>
+          <div class="love-hearts-row">
+            <span class="love-h">🤍</span>
+            <span class="love-h">💕</span>
+            <span class="love-h">🤍</span>
+          </div>
+        </div>
+        <div class="love-letter">
+          <p class="love-para">
+            Hari ini dunia sedang merayakan seseorang yang tanpa sadar telah menjadi alasan terbesar aku tersenyum setiap hari. Terima kasih karena sudah hadir di hidupku dan mengubah hari-hari biasa menjadi luar biasa hanya dengan kehadiranmu.
+          </p>
+          <p class="love-para">
+            Sayang, semoga di usia yang baru ini semua doa, harapan, dan impianmu satu per satu menjadi kenyataan. Semoga Tuhan selalu menjaga setiap langkahmu, memberikan kesehatan, kebahagiaan, umur yang penuh berkah, rezeki yang berlimpah, dan menjauhkanmu dari segala hal yang membuatmu sedih. Karena kalau kamu bahagia, aku juga ikut bahagia.
+          </p>
+          <div class="love-divider-quote">
+            <div class="quote-line"></div>
+            <span class="quote-heart">❤️</span>
+            <div class="quote-line"></div>
+          </div>
+          <p class="love-para">
+            Aku mungkin bukan orang yang sempurna, tapi satu hal yang selalu ingin aku lakukan adalah mencintaimu dengan sepenuh hati. Terima kasih karena selalu menerima semua kekuranganku, tetap bertahan di sisiku, dan membuatku percaya bahwa cinta yang tulus itu benar-benar ada.
+          </p>
+          <p class="love-para">
+            Kalau suatu hari nanti kamu lelah, bersandarlah di pundakku. Kalau kamu sedih, izinkan aku menjadi alasan kamu tersenyum lagi. Dan kalau dunia terasa tidak berpihak padamu, ingatlah bahwa kamu akan selalu punya aku yang akan tetap memilihmu, lagi dan lagi, tanpa ragu.
+          </p>
+          <div class="love-highlight-box">
+            <div class="highlight-icon">🏠</div>
+            <p class="highlight-text">
+              Aku tidak berharap menjadi cinta sesaat di hidupmu. Aku ingin menjadi <strong>rumah tempat kamu pulang</strong>, menjadi orang yang menemanimu tumbuh, menua, dan meraih semua impianmu.
+            </p>
+          </div>
+          <p class="love-para">
+            Aku ingin setiap ulang tahunmu selalu bisa aku rayakan, sambil menggenggam tanganmu dan mengucapkan, <em>"Terima kasih sudah tetap memilih aku."</em>
+          </p>
+          <div class="love-divider-quote">
+            <div class="quote-line"></div>
+            <span class="quote-heart">💕</span>
+            <div class="quote-line"></div>
+          </div>
+          <p class="love-para">
+            Selamat ulang tahun, sayangku. Semoga tahun ini menjadi awal dari banyak kebahagiaan yang akan kita lalui bersama. Tetaplah menjadi seseorang yang selalu aku banggakan dan cintai.
+          </p>
+          <p class="love-para love-last">
+            Aku mencintaimu lebih dari kata-kata yang bisa aku tuliskan. Hari ini, besok, lusa, tahun depan, dan selama Tuhan masih mengizinkan kita bersama, aku akan selalu memilih kamu.
+          </p>
+        </div>
+        <div class="love-signoff">
+          <div class="signoff-text">Happy Birthday, sayang.</div>
+          <div class="signoff-tagline">I love you endlessly.</div>
+          <div class="signoff-emoji">By Avis🤍✨</div>
+        </div>
+        <div class="love-footer-btn">
+          <button class="btn-love-close" id="btn-love-close">
+            <span>Tutup dengan Cinta</span>
+            <span>💕</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script loaded client-side (is:inline prevents bundling issues with global vars) -->
+  <script is:inline src="/main.js"></script>
+
+</body>
+</html>
